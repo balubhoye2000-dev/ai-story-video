@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balu AI Story Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101124;color:white;font-family:Arial,sans-serif;padding:22px}
+header{text-align:center;padding:30px 5px}
+h1{color:#a99cff;font-size:30px}
+p{color:#c5c5d8;line-height:1.6}
+.card{background:#20213b;padding:22px;border-radius:18px;margin:18px 0}
+input,select,textarea{width:100%;padding:14px;margin:10px 0;background:#111329;color:white;border:1px solid #555;border-radius:10px;font-size:16px}
+button{background:#8065ff;color:white;border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:bold;width:100%;margin-top:10px}
+#result{white-space:pre-wrap;line-height:1.7;color:#eee}
+footer{text-align:center;color:#999;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎬 Balu AI Story Studio</h1>
+<p>अपनी कहानी बनाओ और AI Video Prompts तैयार करो!</p>
+</header>
+<div class="card">
+<h2>✨ Create Your Story</h2>
+<label>कहानी का विषय लिखें</label>
+<input id="topic" placeholder="जैसे श्रीकृष्ण और कालिया नाग">
+<label>Video Style</label>
+<select id="style">
+<option>2D Cartoon Animation</option>
+<option>3D Cinematic Animation</option>
+<option>Realistic Animation</option>
+</select>
+<label>Video Duration</label>
+<select id="duration">
+<option value="30">30 Seconds</option>
+<option value="45">45 Seconds</option>
+<option value="60">60 Seconds</option>
+</select>
+<button onclick="generate()">🚀 Generate Story Prompt</button>
+</div>
+<div class="card">
+<h2>📝 Your AI Video Prompt</h2>
+<div id="result">आपका Video Prompt यहाँ दिखाई देगा।</div>
+<button onclick="copyPrompt()">📋 Copy Prompt</button>
+</div>
+<footer>Made with ❤️ by Balu Bhoye</footer>
+<script>
+function generate(){
+let topic=document.getElementById('topic').value.trim();
+let style=document.getElementById('style').value;
+let duration=Number(document.getElementById('duration').value);
+if(!topic){alert('पहले कहानी का विषय लिखें!');return;}
+let scenes=Math.ceil(duration/5);
+let result=`TITLE: ${topic}
+
+STYLE: ${style}
+FORMAT: Vertical 9:16
+DURATION: ${duration} seconds
+
+Create a beautiful Hindi animated story about ${topic}.
+
+Generate ${scenes} continuous 5-second scene prompts.
+
+Each scene must have:
+- Consistent character appearance
+- Natural Hindi dialogue and lip sync
+- Expressive emotions
+- Cinematic background and smooth movement
+- Comedy and emotional moments
+- No subtitles, no slideshow
+
+Scene 1: Introduce the story and main characters.
+Scene 2: Show the beginning of the main problem.
+Scene 3: Build suspense and emotion.
+Scene 4: Show an exciting challenge.
+Scene 5: Create an unexpected twist.
+Scene 6: Show the climax.
+Scene 7: Deliver a powerful emotional ending.
+
+Keep all scenes connected with consistent characters and storytelling.
+
+VOICE: Natural expressive Hindi narration.`;
+document.getElementById('result').textContent=result;
+}
+function copyPrompt(){
+let text=document.getElementById('result').textContent;
+if(text.includes('यहाँ दिखाई देगा')){alert('पहले Prompt बनाएं!');return;}
+navigator.clipboard.writeText(text).then(()=>alert('Prompt Copied!')).catch(()=>alert('Please select and copy the prompt.'));
+}
+</script>
+</body>
+</html>
