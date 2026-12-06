@@ -4,91 +4,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balu AI Story Studio</title>
+<title>Balu AI Story Studio PRO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101124;color:white;font-family:Arial,sans-serif;padding:22px}
-header{text-align:center;padding:30px 5px}
-h1{color:#a99cff;font-size:30px}
+body{margin:0;background:#101124;color:white;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;padding:22px 5px}
+h1{color:#a99cff;font-size:27px}
 p{color:#c5c5d8;line-height:1.6}
-.card{background:#20213b;padding:22px;border-radius:18px;margin:18px 0}
-input,select,textarea{width:100%;padding:14px;margin:10px 0;background:#111329;color:white;border:1px solid #555;border-radius:10px;font-size:16px}
-button{background:#8065ff;color:white;border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:bold;width:100%;margin-top:10px}
-#result{white-space:pre-wrap;line-height:1.7;color:#eee}
-footer{text-align:center;color:#999;padding:25px}
+.card{background:#20213b;padding:20px;border-radius:18px;margin:16px 0}
+label{display:block;margin:15px 0 8px}
+input,select{width:100%;padding:14px;background:#111329;color:white;border:1px solid #555;border-radius:10px;font-size:16px}
+button{width:100%;padding:15px;background:#8065ff;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:12px}
+#result{white-space:pre-wrap;line-height:1.7;color:#eee;overflow-wrap:anywhere;font-size:14px}
+.copy{background:#168b58}
+footer{text-align:center;color:#999;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎬 Balu AI Story Studio</h1>
-<p>अपनी कहानी बनाओ और AI Video Prompts तैयार करो!</p>
+<h1>🎬 Balu AI Story Studio PRO</h1>
+<p>अपनी कहानी बनाओ और 32 Scenes + Voice-over तैयार करो!</p>
 </header>
+
 <div class="card">
 <h2>✨ Create Your Story</h2>
+
 <label>कहानी का विषय लिखें</label>
 <input id="topic" placeholder="जैसे श्रीकृष्ण और कालिया नाग">
+
 <label>Video Style</label>
 <select id="style">
 <option>2D Cartoon Animation</option>
 <option>3D Cinematic Animation</option>
 <option>Realistic Animation</option>
 </select>
-<label>Video Duration</label>
-<select id="duration">
-<option value="30">30 Seconds</option>
-<option value="45">45 Seconds</option>
-<option value="60">60 Seconds</option>
+
+<label>Language</label>
+<select id="language">
+<option>Hindi</option>
+<option>Marathi</option>
 </select>
-<button onclick="generate()">🚀 Generate Story Prompt</button>
+
+<label>Voice-over Style</label>
+<select id="voice">
+<option>Powerful Emotional Storyteller</option>
+<option>Natural Hindi Narration</option>
+<option>Mahabharat Storyteller</option>
+<option>Funny Cartoon Voice</option>
+</select>
+
+<label>Video Format</label>
+<select id="format">
+<option>Vertical 9:16 YouTube Shorts</option>
+<option>Horizontal 16:9 YouTube Video</option>
+</select>
+
+<button onclick="generate()">🚀 Generate Full Story</button>
 </div>
+
 <div class="card">
-<h2>📝 Your AI Video Prompt</h2>
-<div id="result">आपका Video Prompt यहाँ दिखाई देगा।</div>
-<button onclick="copyPrompt()">📋 Copy Prompt</button>
+<h2>📖 Full Story + 32 Scenes</h2>
+<div id="result">आपकी पूरी कहानी और 32 Scenes यहाँ दिखाई देंगे।</div>
+<button class="copy" onclick="copyResult()">📋 Copy Full Story & Scenes</button>
 </div>
+
+<div class="card">
+<h2>🎙️ Voice-over Script</h2>
+<div id="voiceResult">आपकी Voice-over Script यहाँ दिखाई देगी।</div>
+<button class="copy" onclick="copyVoice()">🎙️ Copy Voice-over</button>
+</div>
+
 <footer>Made with ❤️ by Balu Bhoye</footer>
+
 <script>
 function generate(){
 let topic=document.getElementById('topic').value.trim();
 let style=document.getElementById('style').value;
-let duration=Number(document.getElementById('duration').value);
-if(!topic){alert('पहले कहानी का विषय लिखें!');return;}
-let scenes=Math.ceil(duration/5);
-let result=`TITLE: ${topic}
+let lang=document.getElementById('language').value;
+let voice=document.getElementById('voice').value;
+let format=document.getElementById('format').value;
 
-STYLE: ${style}
-FORMAT: Vertical 9:16
-DURATION: ${duration} seconds
-
-Create a beautiful Hindi animated story about ${topic}.
-
-Generate ${scenes} continuous 5-second scene prompts.
-
-Each scene must have:
-- Consistent character appearance
-- Natural Hindi dialogue and lip sync
-- Expressive emotions
-- Cinematic background and smooth movement
-- Comedy and emotional moments
-- No subtitles, no slideshow
-
-Scene 1: Introduce the story and main characters.
-Scene 2: Show the beginning of the main problem.
-Scene 3: Build suspense and emotion.
-Scene 4: Show an exciting challenge.
-Scene 5: Create an unexpected twist.
-Scene 6: Show the climax.
-Scene 7: Deliver a powerful emotional ending.
-
-Keep all scenes connected with consistent characters and storytelling.
-
-VOICE: Natural expressive Hindi narration.`;
-document.getElementById('result').textContent=result;
+if(!topic){
+alert("पहले कहानी का विषय लिखें!");
+return;
 }
-function copyPrompt(){
-let text=document.getElementById('result').textContent;
-if(text.includes('यहाँ दिखाई देगा')){alert('पहले Prompt बनाएं!');return;}
-navigator.clipboard.writeText(text).then(()=>alert('Prompt Copied!')).catch(()=>alert('Please select and copy the prompt.'));
+
+let prompt=`आप एक Professional Film Director, Story Writer और AI Video Prompt Engineer हैं।
+
+विषय: ${topic}
+भाषा: ${lang}
+Animation Style: ${style}
+Format: ${format}
+Voice Style: ${voice}
+
+मेरे लिए एक सम्पूर्ण, शानदार और भावनात्मक कहानी तैयार करें।
+
+PART 1: FULL STORY
+- शुरुआत से अंत तक पूरी कहानी लिखें।
+- दमदार शुरुआत और आकर्षक Hook रखें।
+- कहानी में चुनौती, संघर्ष, रोमांच और Unexpected Twist हो।
+- Climax शानदार हो।
+- अंत भावनात्मक और प्रभावशाली हो।
+- सभी पात्रों के नाम और उनका रूप बताएं।
+
+PART 2: EXACTLY 32 SCENES
+कहानी को 32 अलग-अलग Scenes में बाँटें।
+हर Scene ठीक 5 सेकंड का हो।
+कुल वीडियो 160 सेकंड का हो।
+
+हर Scene में ये जानकारी दें:
+1. Scene Number और Duration
+2. Detailed Visual Description
+3. Character Appearance
+4. Character Action and Expressions
+5. Camera Angle and Movement
+6. Background and Lighting
+7. Hindi Character Dialogue
+8. AI Video Generation Prompt
+
+सभी 32 Scenes में पात्रों का चेहरा, कपड़े और लुक एक जैसा रखें।
+
+PART 3: COMPLETE VOICE-OVER
+- सभी 32 Scenes के लिए अलग-अलग Voice-over लिखें।
+- हर Voice-over संबंधित Scene से मेल खाना चाहिए।
+- भाषा प्रभावशाली और भावनात्मक हो।
+- Natural Hindi pronunciation और सही pauses रखें।
+- सभी Voice-over लगातार कहानी की तरह जुड़ें।
+
+PART 4: FINAL VIDEO INSTRUCTIONS
+- कोई Scene गायब नहीं होना चाहिए।
+- No slideshow.
+- Smooth continuous animation.
+- Natural character lip-sync.
+- Expressive characters.
+- Cinematic background music suggestions.
+- No subtitles.
+- हर Scene पिछले Scene से जुड़ा होना चाहिए।
+
+महत्वपूर्ण: पूरी कहानी, सभी 32 Scenes और पूरी Voice-over Script विस्तार से दें। किसी भी भाग को छोटा या अधूरा न छोड़ें।`;
+
+document.getElementById('result').textContent=
+"आपका Full Story Master Prompt तैयार है!\n\n"+prompt;
+
+document.getElementById('voiceResult').textContent=
+"Voice-over निर्देश तैयार हैं।\n\n"+ 
+"Voice Style: "+voice+
+"\nLanguage: "+lang+
+"\nकुल Scenes: 32"+
+"\nहर Scene: 5 Seconds"+
+"\nकुल Duration: 160 Seconds"+
+"\n\nपूरी Voice-over Script प्राप्त करने के लिए Full Story Master Prompt को AI में Paste करें।";
+}
+
+function copyResult(){
+let t=document.getElementById('result').textContent;
+if(t.includes("यहाँ दिखाई देंगे")){
+alert("पहले Generate Full Story दबाएँ!");
+return;
+}
+navigator.clipboard.writeText(t).then(()=>alert("Full Story Prompt Copied!"));
+}
+
+function copyVoice(){
+let t=document.getElementById('voiceResult').textContent;
+navigator.clipboard.writeText(t).then(()=>alert("Voice-over Instructions Copied!"));
 }
 </script>
 </body>
